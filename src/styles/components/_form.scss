@@ -94,3 +94,128 @@
     }
   }
 }
+
+.datepicker {
+  &.clean {
+    // MUI 입력창 내부 구조 강제 스타일링
+    .MuiFormControl-root,
+    .MuiInputBase-root {
+      transition: all 0.2s ease;
+      border: none !important;
+
+      &:hover {
+        fieldset {
+          border: none !important;
+        }
+      }
+
+      fieldset {
+        border: none !important;
+      }
+    }
+    .MuiPickersSectionList-root {
+      width: auto;
+    }
+
+    input {
+      padding: 10px 14px !important;
+      font-weight: 600 !important;
+      color: var(--text) !important;
+      cursor: pointer !important;
+      height: auto !important;
+
+      &:focus {
+        outline: none;
+        border: none;
+      }
+    }
+
+    // 아이콘 버튼 스타일 수정
+    .MuiInputAdornment-root {
+      margin-left: 0;
+      .MuiIconButton-root {
+        color: rgba(10, 8, 8, 0.35);
+        padding: 4px;
+        svg {
+          font-size: 18px;
+        }
+      }
+    }
+  }
+}
+
+// 캘린더 팝오버 디자인 (열리는 슬롯)
+.MuiPickersPopper-root,
+.MuiPopper-root {
+  .MuiPaper-root {
+    margin-top: 10px !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.06),
+      0 4px 12px rgba(0, 0, 0, 0.03) !important;
+    overflow: hidden !important;
+    backdrop-filter: blur(15px) saturate(180%) !important;
+  }
+
+  .MuiYearCalendar-root {
+    gap: 10px;
+  }
+  .MuiDateCalendar-root {
+    font-family: var(--font-sans) !important;
+    height: auto !important;
+
+    .MuiPickersCalendarHeader-root {
+      padding-left: 16px !important;
+      padding-right: 8px !important;
+      margin-top: 10px !important;
+      margin-bottom: 0 !important;
+
+      .MuiPickersCalendarHeader-label {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+      }
+    }
+
+    .MuiDayCalendar-header {
+      .MuiTypography-root {
+        font-size: 11px;
+        font-weight: 600;
+        color: rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    .MuiPickersDay-root {
+      font-size: 13px !important;
+      border-radius: 10px !important;
+      margin: 1px !important;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.04) !important;
+      }
+
+      &.Mui-selected {
+        background-color: var(--primary) !important;
+        color: #fff !important;
+        font-weight: 600;
+
+        &:hover {
+          background-color: var(--primary) !important;
+          opacity: 0.9;
+        }
+      }
+
+      &.MuiPickersDay-today {
+        border: 1px solid rgba(99, 102, 241, 0.3) !important;
+      }
+    }
+  }
+
+  .Mui-selected {
+    background-color: var(--primary);
+    font-weight: bold;
+  }
+}

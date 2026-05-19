@@ -1,0 +1,48 @@
+@use '../abstracts/mixins' as *;
+
+.chart {
+  position: relative; /* Chart.js 응답형 크기 계산의 기준이 됨 */
+  margin: 40px auto 24px; /* 상단 여백 24px, 좌우 자동 마진으로 블록 요소 자체를 가운데 정렬 */
+  max-width: 560px; /* 최대 너비 지정 */
+  width: 100%; /* 부모 요소에 맞춰 너비 100% */
+
+  &.doughnut {
+    max-width: 400px; /* 도넛 차트 크기를 더 작게 조정 */
+    aspect-ratio: 1 / 1; /* 정사각형 비율 유지 강제 */
+  }
+}
+
+.chart__summary {
+  display: flex;
+  justify-content: center;
+  gap: 120px;
+  margin-top: 40px;
+  padding: 24px;
+  border-top: 1px solid rgba(10, 8, 8, 0.05);
+  @include glassmorphism(0.04); // 기존 글래스모피즘 스타일 유지
+
+  .summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    .label {
+      font-size: 13px;
+      color: rgba(10, 8, 8, 0.45);
+      font-weight: 500;
+    }
+
+    .value {
+      font-size: 18px;
+      font-weight: 800;
+
+      &.positive {
+        color: #e11d48;
+      }
+      &.negative {
+        color: #2563eb;
+      }
+    }
+  }
+}

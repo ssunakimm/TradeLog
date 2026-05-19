@@ -13,7 +13,11 @@
   gap: 14px;
   padding: 24px 18px;
   border-radius: 18px;
-  @include glassmorphism(0.04);
+  @include glassmorphism(0.04); // 기존 글래스모피즘 스타일 유지
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08); // 배경색 살짝 변경
+  }
 
   ul {
     display: grid;
@@ -26,7 +30,7 @@
 
   dl {
     display: grid;
-    grid-template-columns: 1fr auto auto auto;
+    grid-template-columns: 1fr auto auto auto auto;
     align-items: center;
     gap: 12px;
   }
@@ -34,6 +38,10 @@
   dt {
     color: var(--text);
     font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
   }
 
   dd {
@@ -49,14 +57,18 @@
     &.negative {
       color: #2563eb;
     }
-  }
 
-  .trade-reason {
-    margin-top: 4px;
-    padding: 0 4px;
-    color: rgba(10, 8, 8, 0.45);
-    font-size: 12px;
-    white-space: pre-wrap;
+    &.delete-action {
+      cursor: pointer;
+      color: rgba(10, 8, 8, 0.24);
+      display: flex;
+      align-items: center;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: #e11d48;
+      }
+    }
   }
 }
 

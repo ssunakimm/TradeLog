@@ -1,12 +1,16 @@
 import ArrowBackIosNew from '@mui/icons-material/ArrowBackIosNew';
 import ArrowForwardIos from '@mui/icons-material/ArrowForwardIos';
+import Clear from '@mui/icons-material/Delete';
+import Alert from '@mui/material/Alert';
 import IconButton from '@mui/material/IconButton';
+import Snackbar from '@mui/material/Snackbar';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Chip from '../components/Chip';
 import CommonDialog from '../components/CommonDialog';
+import EmptyState from '../components/EmptyState';
 import LabeledTextArea from '../components/Form/LabeledTextArea';
 import LabeledTextField from '../components/Form/LabeledTextField';
 import LoadingOverlay from '../components/LoadingOverlay';
@@ -90,6 +94,13 @@ export default function CalendarPage() {
   const [trades, setTrades] = useState<any[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [confirmDialogOpen, setConfirmDialogOpen] = useState(false);
+  const [itemToDeleteId, setItemToDeleteId] = useState<number | null>(null);
+  const [snackbar, setSnackbar] = useState<{
+    open: boolean;
+    message: string;
+    severity: 'success' | 'error';
+  }>({ open: false, message: '', severity: 'success' });
 
   const fetchTrades = useCallback(async () => {
     setTrades([]); // 새로운 데이터를 불러오기 전 기존 데이터를 비워줍니다.
@@ -165,6 +176,39 @@ export default function CalendarPage() {
     setDayPopupOpen(true);
   }
 
+  const showSnackbar = (message: string, severity: 'success' | 'error' = 'success') => {
+    setSnackbar({ open: true, message, severity });
+  };
+
+  const handleSnackbarClose = () => {
+    setSnackbar((prev) => ({ ...prev, open: false }));
+  };
+
+  function handleDeleteClick(id: number) {
+    setItemToDeleteId(id);
+    setConfirmDialogOpen(true);
+  }
+
+  async function handleConfirmDelete() {
+    if (itemToDeleteId === null) return;
+
+    setConfirmDialogOpen(false); // 팝업 닫기
+
+    const { error } = await supabase.from('list').delete().eq('id', itemToDeleteId);
+
+    if (error) {
+      setSnackbar({
+        open: true,
+        message: '삭제 중 오류가 발생했습니다: ' + error.message,
+        severity: 'error',
+      });
+    } else {
+      setSnackbar({ open: true, message: '삭제되었습니다.', severity: 'success' });
+      await fetchTrades();
+      setItemToDeleteId(null); // 삭제 완료 후 ID 초기화
+    }
+  }
+
   async function handleSave() {
     if (!dayPopupDate || isSaving) return;
 
@@ -183,12 +227,14 @@ export default function CalendarPage() {
     ]);
 
     if (error) {
-      alert(
+      showSnackbar(
         '저장 중 오류가 발생했습니다: ' +
           error.message +
-          '\n\n만약 ID 중복 오류라면 DB 시퀀스 동기화가 필요합니다.'
+          '\n\n만약 ID 중복 오류라면 DB 시퀀스 동기화가 필요합니다.',
+        'error'
       );
     } else {
+      showSnackbar('저장되었습니다.');
       await fetchTrades();
       closeDayPopup();
     }
@@ -218,7 +264,7 @@ export default function CalendarPage() {
         </div>
 
         <div className="calendar__grid">
-          {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
+          {['월', '화', '수', '목', '금', '토', '일'].map((d) => (
             <div key={d} className="calendar__day">
               {d}
             </div>
@@ -260,45 +306,59 @@ export default function CalendarPage() {
         </div>
       </section>
 
-      {selectedDate && tradesByDate[selectedDate] ? (
+      {selectedDate && (
         <>
           <Chip label={getDateLabel(selectedDate)} color="neutral" variant="outlined" />
-          <section className="trade">
-            {(['buy', 'sell'] as const).map((type) => {
-              const filteredTrades = tradesByDate[selectedDate!].filter((t) => t.type === type);
-              if (filteredTrades.length === 0) return null;
+          {tradesByDate[selectedDate] && tradesByDate[selectedDate].length > 0 ? (
+            <section className="trade">
+              {(['buy', 'sell'] as const).map((type) => {
+                const filteredTrades = tradesByDate[selectedDate!].filter((t) => t.type === type);
+                if (filteredTrades.length === 0) return null;
 
-              return (
-                <article key={type} className="trade-info">
-                  <Chip label={type === 'buy' ? '매수' : '매도'} color={type} variant="outlined" />
-                  <ul>
-                    {filteredTrades.map((trade) => (
-                      <li key={trade.id}>
-                        <dl>
-                          <dt>{trade.name}</dt>
-                          <dd>{Number(trade.price).toLocaleString()}원</dd>
-                          <dd>{trade.count}주</dd>
-                          <dd
-                            className={
-                              trade.yield && trade.yield > 0
-                                ? 'positive'
-                                : trade.yield && trade.yield < 0
-                                  ? 'negative'
-                                  : ''
-                            }
-                          >
-                            {trade.yield && trade.yield > 0 ? `+${trade.yield}` : trade.yield}%
-                          </dd>
-                        </dl>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              );
-            })}
-          </section>
+                return (
+                  <article key={type} className="trade-info">
+                    <Chip
+                      label={type === 'buy' ? '매수' : '매도'}
+                      color={type}
+                      variant="outlined"
+                    />
+                    <ul>
+                      {filteredTrades.map((trade) => (
+                        <li key={trade.id}>
+                          <dl>
+                            <dt>{trade.name}</dt>
+                            <dd>{Number(trade.price).toLocaleString()}원</dd>
+                            <dd>{trade.count}주</dd>
+                            <dd
+                              className={
+                                trade.yield && trade.yield > 0
+                                  ? 'positive'
+                                  : trade.yield && trade.yield < 0
+                                    ? 'negative'
+                                    : ''
+                              }
+                            >
+                              {trade.yield && trade.yield > 0 ? `+${trade.yield}` : trade.yield}%
+                            </dd>
+                            <dd
+                              className="delete-action"
+                              onClick={() => handleDeleteClick(trade.id)}
+                            >
+                              <Clear fontSize="small" />
+                            </dd>
+                          </dl>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                );
+              })}
+            </section>
+          ) : (
+            <EmptyState />
+          )}
         </>
-      ) : null}
+      )}
 
       <CommonDialog
         open={dayPopupOpen}
@@ -367,6 +427,44 @@ export default function CalendarPage() {
           />
         </div>
       </CommonDialog>
+
+      <CommonDialog
+        open={confirmDialogOpen}
+        onClose={() => setConfirmDialogOpen(false)}
+        title="삭제 확인"
+        actions={
+          <>
+            <button
+              type="button"
+              className="button outlined"
+              onClick={() => setConfirmDialogOpen(false)}
+            >
+              취소
+            </button>
+            <button type="button" className="button primary" onClick={handleConfirmDelete}>
+              확인
+            </button>
+          </>
+        }
+      >
+        <Typography variant="body1">정말 이 항목을 삭제하시겠습니까?</Typography>
+      </CommonDialog>
+
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={4000}
+        onClose={handleSnackbarClose}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      >
+        <Alert
+          onClose={handleSnackbarClose}
+          severity={snackbar.severity}
+          variant="filled"
+          sx={{ width: '100%', whiteSpace: 'pre-wrap' }}
+        >
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </>
   );
 }

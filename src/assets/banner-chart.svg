@@ -1,0 +1,48 @@
+<svg width="360" height="360" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .glow { animation: breathe 4.6s ease-in-out infinite; transform-origin: 180px 182px; }
+    .icon { animation: floatIcon 4s ease-in-out infinite; transform-origin: 180px 184px; }
+    .dots { animation: pulseDots 2.8s ease-in-out infinite; transform-origin: 177px 179px; }
+    @keyframes breathe { 50% { transform: scale(1.04); opacity: 0.78; } }
+    @keyframes floatIcon { 50% { transform: translateY(-9px) scale(1.025); } }
+    @keyframes pulseDots { 50% { transform: scale(1.08); opacity: 0.72; } }
+  </style>
+  <rect width="360" height="360" rx="42" fill="url(#bg)" />
+  <path d="M0 90H360M0 180H360M0 270H360M90 0V360M180 0V360M270 0V360" stroke="#DFE6F5" stroke-opacity="0.42" />
+  <g class="glow" filter="url(#softBlue)">
+    <circle cx="180" cy="182" r="82" fill="#4ADE80" fill-opacity="0.24" />
+  </g>
+  <g class="icon" filter="url(#shadow)">
+    <circle cx="180" cy="184" r="74" fill="url(#pieMain)" />
+    <path d="M180 110C220.869 110 254 143.131 254 184H180V110Z" fill="white" fill-opacity="0.64" />
+    <path d="M180 184H254C254 224.869 220.869 258 180 258C139.131 258 106 224.869 106 184H180Z" fill="#35E866" fill-opacity="0.88" />
+    <path d="M180 110C139.131 110 106 143.131 106 184H180V110Z" fill="#8DF7A0" fill-opacity="0.92" />
+    <circle cx="180" cy="184" r="74" stroke="white" stroke-opacity="0.72" stroke-width="2" />
+    <path d="M180 110V184H254" stroke="white" stroke-opacity="0.86" stroke-width="3" stroke-linecap="round" />
+  </g>
+  <g class="dots" filter="url(#tinyGlow)">
+    <circle cx="238" cy="120" r="10" fill="#5AA7FF" />
+    <circle cx="116" cy="238" r="8" fill="#FBE15B" />
+  </g>
+  <defs>
+    <linearGradient id="bg" x1="40" y1="24" x2="322" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFF" />
+      <stop offset="1" stop-color="#EEF2FA" />
+    </linearGradient>
+    <linearGradient id="pieMain" x1="132" y1="118" x2="236" y2="244" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A7F3B4" />
+      <stop offset="0.55" stop-color="#53EA75" />
+      <stop offset="1" stop-color="#22C55E" />
+    </linearGradient>
+    <filter id="shadow" x="58" y="62" width="244" height="244" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#60A5FA" flood-opacity="0.26" />
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#22C55E" flood-opacity="0.3" />
+    </filter>
+    <filter id="softBlue" x="52" y="54" width="256" height="256" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="23" />
+    </filter>
+    <filter id="tinyGlow" x="78" y="82" width="198" height="194" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+  </defs>
+</svg>

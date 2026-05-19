@@ -1,0 +1,15 @@
+@use '../abstracts/variables';
+
+/* Generic glass card */
+.card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 6px 30px var(--glass-glow);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  border-radius: 12px;
+}
+
+.muted {
+  color: rgba(220, 220, 220, 0.7);
+}

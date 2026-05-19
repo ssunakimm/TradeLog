@@ -1,0 +1,27 @@
+@use '../abstracts/variables';
+@use '../abstracts/mixins' as *;
+
+.gnb {
+  &__list {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+  }
+
+  &__item {
+  }
+
+  &__link {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 100px;
+
+    @include transition();
+    &.active {
+      @include glassmorphism();
+    }
+  }
+}

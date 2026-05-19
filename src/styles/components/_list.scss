@@ -1,0 +1,158 @@
+@use '../abstracts/mixins' as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.date-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.trade-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 20px;
+  @include glassmorphism(0.06);
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  &__header {
+    border-bottom: 1px solid rgba(10, 8, 8, 0.05);
+    padding-bottom: 12px;
+    margin-bottom: 4px;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0;
+  }
+
+  dt {
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  dd {
+    color: var(--text);
+    font-size: 13px;
+
+    &.positive {
+      color: #e11d48; // 'buy' 칩에서 사용하는 강조용 레드 색상
+    }
+
+    &.negative {
+      color: #2563eb; // 'sell' 칩에서 사용하는 파란색 색상
+    }
+  }
+
+  .trade-reason {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+    padding: 8px 12px;
+    color: rgba(10, 8, 8, 0.45);
+    font-size: 12px;
+    white-space: pre-wrap;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.chip--filled {
+  border: 1px solid transparent;
+}
+
+.chip--outlined {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.chip--primary {
+  color: var(--accent);
+  border-color: rgba(99, 102, 241, 0.36);
+}
+
+.chip--buy {
+  color: #e11d48;
+  border-color: rgba(251, 113, 133, 0.42);
+}
+
+.chip--sell {
+  color: #2563eb;
+  border-color: rgba(96, 165, 250, 0.42);
+}
+
+.chip--neutral {
+  color: rgba(10, 8, 8, 0.64);
+  border-color: rgba(10, 8, 8, 0.12);
+}
+
+.trade-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.18);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+  }
+}
+
+.font-medium {
+  color: var(--text);
+  font-weight: 800;
+}

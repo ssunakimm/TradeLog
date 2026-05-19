@@ -1,0 +1,28 @@
+/* MUI CommonDialog — <div class="dialog"><Dialog disablePortal>… */
+.dialog .MuiDialog-paper {
+  border-radius: 12px;
+  padding-bottom: 24px;
+}
+
+.dialog .MuiDialogTitle-root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 20px 28px;
+}
+
+.dialog .MuiDialogTitle-root > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+
+.dialog .MuiDialogTitle-root .MuiIconButton-root {
+  flex-shrink: 0;
+}
+.dialog .MuiDialogActions-root {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 24px;
+}

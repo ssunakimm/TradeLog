@@ -1,0 +1,53 @@
+/* 필형 세그먼트 — <div class="toggle"><ToggleButtonGroup>…</div> */
+.toggle {
+  display: inline-block;
+  margin-bottom: 16px;
+  max-width: 100%;
+}
+
+.toggle .MuiToggleButtonGroup-root {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.toggle .MuiToggleButton-root {
+  flex: 0 0 auto;
+  border: none !important;
+  border-radius: 9999px !important;
+  margin: 0 !important;
+  padding: 10px 12px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  white-space: nowrap;
+  color: rgba(0, 0, 0, 0.38);
+  background: transparent;
+  box-shadow: none !important;
+}
+
+.toggle .MuiToggleButton-root:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.toggle .MuiToggleButton-root.Mui-selected {
+  color: var(--text);
+  font-weight: 700;
+  background: var(--neutral);
+}
+
+.toggle .MuiToggleButton-root.Mui-selected:hover {
+  background: var(--neutral);
+}
+
+.toggle .MuiToggleButtonGroup-grouped {
+  padding: 6px 14px;
+}

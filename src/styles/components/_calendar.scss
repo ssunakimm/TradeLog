@@ -1,0 +1,128 @@
+@use '../abstracts/mixins' as *;
+
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendar__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  .MuiIconButton-root {
+    width: 34px;
+    height: 34px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition:
+      transform 0.2s ease,
+      background 0.2s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.28);
+    }
+  }
+}
+
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.calendar__day {
+  padding: 0 10px 4px;
+  color: rgba(10, 8, 8, 0.52);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.calendar__cell {
+  position: relative;
+  display: block;
+  min-height: 96px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.18);
+  text-align: left;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+  }
+
+  &.selected {
+    background: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 14px 36px rgba(99, 102, 241, 0.12);
+  }
+
+  &.disable {
+    opacity: 0.4;
+  }
+
+  &.today .calendar__date {
+    color: #fff;
+    font-weight: 700;
+    &:before {
+      content: '';
+      position: absolute;
+      top: 22px;
+      left: 7px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      opacity: 0.85;
+      z-index: -1;
+    }
+  }
+}
+
+.calendar__date {
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border-radius: 50%;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+
+  & + .flex__row {
+    position: relative;
+    top: 8px;
+  }
+}
+
+.badge {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+
+  &.buy {
+    background: #fb7185;
+  }
+
+  &.sell {
+    background: #60a5fa;
+  }
+}

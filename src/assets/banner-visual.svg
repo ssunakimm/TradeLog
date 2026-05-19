@@ -1,0 +1,49 @@
+<svg width="360" height="360" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .glow { animation: breathe 4.6s ease-in-out infinite; transform-origin: 176px 157px; }
+    .bubble { animation: floatBubble 4s ease-in-out infinite; transform-origin: 170px 154px; }
+    .cloud { animation: cloudDrift 4.8s ease-in-out infinite; transform-origin: 224px 196px; }
+    .dot-one { animation: dotPulse 2.6s ease-in-out infinite; transform-origin: 142px 142px; }
+    .dot-two { animation: dotPulse 2.6s ease-in-out infinite 0.2s; transform-origin: 172px 142px; }
+    .dot-three { animation: dotPulse 2.6s ease-in-out infinite 0.4s; transform-origin: 202px 142px; }
+    @keyframes breathe { 50% { transform: scale(1.04); opacity: 0.76; } }
+    @keyframes floatBubble { 50% { transform: translateY(-9px) scale(1.02); } }
+    @keyframes cloudDrift { 50% { transform: translate(6px, -5px); } }
+    @keyframes dotPulse { 50% { transform: scale(1.24); opacity: 0.54; } }
+  </style>
+  <rect width="360" height="360" rx="42" fill="url(#bg)" />
+  <path d="M0 90H360M0 180H360M0 270H360M90 0V360M180 0V360M270 0V360" stroke="#DFE6F5" stroke-opacity="0.42" />
+  <g class="glow" filter="url(#purpleGlow)">
+    <path d="M101 122C101 101.013 118.013 84 139 84H213C233.987 84 251 101.013 251 122V166C251 186.987 233.987 204 213 204H168L126 231V204C111.912 198.755 101 185.233 101 166V122Z" fill="#C026D3" fill-opacity="0.52" />
+  </g>
+  <g class="bubble" filter="url(#shadow)">
+    <path d="M94 118C94 97.013 111.013 80 132 80H208C228.987 80 246 97.013 246 118V162C246 182.987 228.987 200 208 200H166L124 228V200C106.84 196.179 94 180.859 94 162V118Z" fill="url(#bubble)" />
+    <circle class="dot-one" cx="142" cy="142" r="8" fill="white" fill-opacity="0.74" />
+    <circle class="dot-two" cx="172" cy="142" r="8" fill="white" fill-opacity="0.74" />
+    <circle class="dot-three" cx="202" cy="142" r="8" fill="white" fill-opacity="0.74" />
+  </g>
+  <g class="cloud" filter="url(#whiteGlow)">
+    <path d="M190 196C190 180.536 202.536 168 218 168H230C245.464 168 258 180.536 258 196C258 211.464 245.464 224 230 224H218C202.536 224 190 211.464 190 196Z" fill="white" fill-opacity="0.56" />
+  </g>
+  <defs>
+    <linearGradient id="bg" x1="40" y1="24" x2="322" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFF" />
+      <stop offset="1" stop-color="#EEF2FA" />
+    </linearGradient>
+    <linearGradient id="bubble" x1="106" y1="86" x2="238" y2="212" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D946EF" />
+      <stop offset="0.52" stop-color="#B84FF2" />
+      <stop offset="1" stop-color="#F7B6F7" />
+    </linearGradient>
+    <filter id="shadow" x="50" y="44" width="240" height="228" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="20" stdDeviation="17" flood-color="#C026D3" flood-opacity="0.36" />
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#FFFFFF" flood-opacity="0.58" />
+    </filter>
+    <filter id="purpleGlow" x="54" y="37" width="244" height="241" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="23.5" />
+    </filter>
+    <filter id="whiteGlow" x="158" y="136" width="132" height="120" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+  </defs>
+</svg>

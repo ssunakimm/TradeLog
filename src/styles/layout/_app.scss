@@ -1,0 +1,28 @@
+@use '../abstracts/variables';
+@use '../abstracts/mixins' as *;
+
+.app {
+  max-width: 800px;
+  margin: 100px auto;
+  padding: 20px;
+
+  @include glassmorphism();
+
+  &__header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+
+    h1 {
+      font-size: 20px;
+      font-weight: bold;
+    }
+  }
+
+  &__container {
+    margin: 20px 12px;
+    padding: 0;
+  }
+}

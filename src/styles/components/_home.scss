@@ -1,0 +1,111 @@
+@use '../abstracts/variables';
+@use '../abstracts/mixins' as *;
+
+.banner__list {
+  column-count: 3;
+  column-gap: 24px;
+
+  @media (max-width: 900px) {
+    column-count: 2;
+  }
+
+  @media (max-width: 600px) {
+    column-count: 1;
+  }
+}
+
+.banner__item {
+  display: inline-flex;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 24px;
+  padding: 0 0 18px 0;
+  text-align: center;
+  cursor: pointer;
+
+  &:nth-child(3) {
+    margin-top: 36px;
+  }
+
+  @include glassmorphism(0.05);
+}
+
+.banner__item--card {
+  text-decoration: none;
+}
+
+.banner__item--sm {
+  min-height: 240px;
+}
+
+.banner__item--md {
+  min-height: 300px;
+}
+
+.banner__item--lg {
+  min-height: 360px;
+}
+
+.banner__item--link {
+  flex-direction: row;
+  align-items: center;
+  min-height: 0;
+  padding: 18px;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.banner__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.banner__item--link .banner__body {
+  gap: 4px;
+}
+
+.banner__img {
+  display: block;
+  width: 100%;
+  max-width: 160px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  margin: 20px auto 0;
+  border-radius: 12px;
+  will-change: transform;
+  @include transition();
+}
+
+.banner__item:hover .banner__img {
+  transform: scale(1.05);
+}
+
+.banner__item--link .banner__img {
+  width: 64px;
+  max-width: none;
+  margin: 0;
+  flex: 0 0 64px;
+}
+.banner__img--placeholder {
+  width: 100%;
+  height: 120px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(120, 80, 255, 0.08), rgba(0, 200, 255, 0.06));
+}
+
+.banner__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+.banner__subtitle {
+  margin: 0;
+}
+.banner__cta {
+}

@@ -1,0 +1,14 @@
+// Color and theme variables
+:root {
+  --font-sans: 'Pretendard Variable', 'Pretendard', sans-serif;
+
+  --bg: rgb(254, 254, 255);
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-glow: rgba(255, 255, 255, 0.02);
+  --accent: rgba(99, 102, 241, 0.9);
+  --text: rgba(10, 8, 8, 0.95);
+
+  --primary: rgba(50, 100, 249, 0.95);
+  --neutral: #eee;
+}
